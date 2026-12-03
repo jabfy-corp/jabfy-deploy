@@ -32,15 +32,16 @@ publié se vérifie avec `docker compose -f compose.local.yml ps`.
 
 | Service | Variable | Valeur |
 |---|---|---|
-| Core | `JABFY_LLM_BASE_URL` | `http://ollama:11434/v1` |
+| Core | `JABFY_LLM_BASE_URL` | `${JABFY_LLM_BASE_URL:-http://ollama:11434/v1}` |
+| Core | `JABFY_LLM_API_KEY` | `${JABFY_LLM_API_KEY:-}` |
 | Core | `JABFY_LLM_TIMEOUT_SECONDS` | `120` |
 | Core | `JABFY_SIMULATION_URL` | `http://jabfy-sim:8080` |
 | Simulation | `MQTT_BROKER` | `mosquitto:1883` |
 | Simulation | `JABFY_CORE_URL` | `http://core:8000` |
 | Ollama | `OLLAMA_NO_CLOUD` | `1` |
 
-Ces valeurs sont littérales dans Compose : les définir dans `.env` ne les remplace
-pas automatiquement. Un changement exige une modification explicite de la configuration.
+Hors `JABFY_LLM_BASE_URL` et `JABFY_LLM_API_KEY`, ces valeurs sont littérales dans
+Compose : les définir dans `.env` ne les remplace pas automatiquement. Un changement exige une modification explicite de la configuration.
 
 ## Contrats applicatifs utilisés
 
