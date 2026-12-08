@@ -36,6 +36,7 @@ publié se vérifie avec `docker compose -f compose.local.yml ps`.
 | Core | `JABFY_LLM_API_KEY` | `${JABFY_LLM_API_KEY:-}` |
 | Core | `JABFY_LLM_TIMEOUT_SECONDS` | `120` |
 | Core | `JABFY_SIMULATION_URL` | `http://jabfy-sim:8080` |
+| Core | `JABFY_MQTT_BROKER` | `mosquitto:1883` |
 | Simulation | `MQTT_BROKER` | `mosquitto:1883` |
 | Simulation | `JABFY_CORE_URL` | `http://core:8000` |
 | Ollama | `OLLAMA_NO_CLOUD` | `1` |

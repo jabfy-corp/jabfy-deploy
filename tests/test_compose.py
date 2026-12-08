@@ -24,6 +24,8 @@ def test_deploy_owns_complete_local_stack_and_preserves_existing_data():
     )
     assert services["core"]["environment"]["JABFY_LLM_API_KEY"] == "${JABFY_LLM_API_KEY:-}"
     assert services["core"]["depends_on"]["ollama"]["required"] is False
+    assert services["core"]["environment"]["JABFY_MQTT_BROKER"] == "mosquitto:1883"
+    assert services["core"]["depends_on"]["mosquitto"]["condition"] == "service_healthy"
     assert sim["environment"]["JABFY_CORE_URL"] == "http://core:8000"
     assert sim["depends_on"]["mosquitto"]["condition"] == "service_healthy"
     assert services["core"]["build"]["context"] == "../jabfy-core"
