@@ -27,6 +27,21 @@ La commande `model` télécharge `qwen2.5:1.5b` dans Ollama. Elle accepte
 `--model NOM`. Les contrôles manuels sont utilisables dès la fin de `up`.
 Les synthèses et entrées vocales sont hors du périmètre de ce déploiement.
 
+### Utiliser un serveur de modèles existant
+
+Core parle l'API compatible OpenAI : il peut utiliser un serveur llama.cpp
+(`llama-server`, llama-swap) ou toute passerelle compatible à la place d'Ollama.
+Définir son adresse, dans l'environnement ou dans `.env`, avant `up` :
+
+```sh
+JABFY_LLM_BASE_URL=http://ADRESSE:PORT/v1
+JABFY_LLM_API_KEY=...   # seulement si le serveur demande une clé
+```
+
+L'adresse doit être joignable depuis le conteneur Core. Quand elle ne désigne pas
+`http://ollama:…`, `up` ne démarre pas Ollama et `model` refuse de télécharger :
+les modèles se gèrent sur ce serveur. Sans ces variables, rien ne change.
+
 ## Exploiter et mettre à jour
 
 ```sh

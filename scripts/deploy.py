@@ -42,14 +42,24 @@ def main():
     def run(*arguments):
         subprocess.run([*compose, *arguments], cwd=ROOT, env=env, check=True)
 
+    def external_model_server():
+        # Compose also reads JABFY_LLM_BASE_URL from .env, so ask it for the resolved value.
+        resolved = subprocess.run([*compose, "config", "--format", "json"], cwd=ROOT, env=env,
+                                  check=True, capture_output=True, text=True).stdout
+        url = json.loads(resolved)["services"]["core"]["environment"]["JABFY_LLM_BASE_URL"]
+        return not url.startswith("http://ollama:")
+
     if args.action == "up":
         with tempfile.TemporaryDirectory(prefix="jabfy-build-") as temp:
             env["JABFY_BUILD_ROOT"] = temp
             prepare_sources(Path(temp))
             run("build")
-        run("up", "--no-build", "-d", "--wait", "--wait-timeout", "180")
+        external = ["--scale", "ollama=0"] if external_model_server() else []
+        run("up", "--no-build", "-d", "--wait", "--wait-timeout", "180", *external)
         run("port", "jabfy-sim", "8080")
     elif args.action == "model":
+        if external_model_server():
+            raise SystemExit("JABFY_LLM_BASE_URL is set: install models on that server, not in Ollama.")
         run("exec", "-T", "ollama", "ollama", "pull", args.model)
     elif args.action == "status":
         run("ps", "--all")
