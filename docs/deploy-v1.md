@@ -6,6 +6,9 @@ Utiliser Git, Python 3.9+ et Docker avec Compose 2.24.4+ et la prise en charge d
 `up --wait`. Depuis la racine de Deploy :
 
 ```sh
+# Première installation uniquement
+cp .env.exemple .env
+# Choisir le moteur et les modules dans .env avant le lancement
 python3 scripts/deploy.py config
 python3 scripts/deploy.py up
 python3 scripts/deploy.py model
@@ -28,6 +31,18 @@ La commande `model` télécharge `qwen2.5:1.5b` dans Ollama. Elle accepte
 Pour llama.cpp, sélectionner le fichier GGUF avant le lancement. La commande
 `model` interroge alors le serveur local. Les options vocales, le site et le
 lanceur Desktop sont décrits dans le [tableau des modules](../README.md).
+
+### Choisir le moteur et les modules
+
+Dans `.env`, utiliser `JABFY_AI_BACKEND=ollama` (par défaut) ou `JABFY_AI_BACKEND=llama.cpp` avec `JABFY_GGUF_PATH` pointant sur un fichier GGUF local. Relancer `up` après toute modification.
+
+| Module | Comment le lancer |
+|---|---|
+| Desktop | Avec le dépôt frère `jabfy-desktop` et les prérequis Tauri installés, lancer `python3 scripts/deploy.py desktop` dans un autre terminal. Ouvrir **Maison 3D** et choisir le port du simulateur dans Configuration si `SIM_PORT` a été modifié. |
+| Synthèse française | Préparer espeak-ng et les modèles Kokoro dans le dépôt frère `jabfy-tts`. Définir `JABFY_TTS_ASSETS` et une `JABFY_TTS_URL` joignable depuis Core avant `up` (exemple macOS dans `.env.exemple`). Lancer ensuite `python3 scripts/deploy.py tts` dans un terminal dédié. |
+| STT et site web | Définir `JABFY_MODULES=stt`, `website` ou `stt,website`. Le STT requiert Linux et un micro ALSA. Le transfert des transcriptions vers Core reste désactivé. |
+
+La commande `python3 scripts/deploy.py modules` affiche les modules sélectionnés. Avec le champ `JABFY_MODULES` vide, on peut déjà interroger la maison par écrit.
 
 ### Utiliser un serveur de modèles existant
 
