@@ -2,7 +2,6 @@ services:
   stt:
     build:
       context: ${JABFY_BUILD_ROOT:-..}/jabfy-stt
-      dockerfile: ${JABFY_STT_DOCKERFILE}
     environment:
       JABFY_STT_CORE_ENABLED: "false"
     devices:

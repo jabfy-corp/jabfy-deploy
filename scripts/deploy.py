@@ -104,7 +104,6 @@ def main():
         compose.extend(["-f", "compose.llamacpp.yml"])
     for module in sorted(modules):
         compose.extend(["-f", f"compose.{module}.yml"])
-    env["JABFY_STT_DOCKERFILE"] = str(ROOT / "docker/stt.Dockerfile")
 
     def run(*arguments):
         subprocess.run([*compose, *arguments], cwd=ROOT, env=env, check=True)
