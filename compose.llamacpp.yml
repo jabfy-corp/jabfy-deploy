@@ -1,0 +1,19 @@
+services:
+  ollama: !reset null
+  llama-cpp:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:e8da32ac2b1806db0afa27c50874d474cd8576437e452da17173991540b4dd41
+    restart: unless-stopped
+    command: ["--host", "0.0.0.0", "--port", "8080", "--model", "/models/model.gguf", "--alias", "jabfy"]
+    volumes:
+      - type: bind
+        source: ${JABFY_GGUF_PATH:-./models/model.gguf}
+        target: /models/model.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+  core:
+    environment:
+      JABFY_LLM_BASE_URL: http://llama-cpp:8080/v1
+    depends_on: !override
+      mosquitto:
+        condition: service_healthy
