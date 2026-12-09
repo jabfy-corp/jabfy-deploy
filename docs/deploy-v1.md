@@ -29,6 +29,21 @@ Pour llama.cpp, sélectionner le fichier GGUF avant le lancement. La commande
 `model` interroge alors le serveur local. Les options vocales, le site et le
 lanceur Desktop sont décrits dans le [tableau des modules](../README.md).
 
+### Utiliser un serveur de modèles existant
+
+Core parle l'API compatible OpenAI : il peut utiliser un serveur llama.cpp
+(`llama-server`, llama-swap) ou toute passerelle compatible à la place d'Ollama.
+Définir son adresse, dans l'environnement ou dans `.env`, avant `up` :
+
+```sh
+JABFY_LLM_BASE_URL=http://ADRESSE:PORT/v1
+JABFY_LLM_API_KEY=...   # seulement si le serveur demande une clé
+```
+
+L'adresse doit être joignable depuis le conteneur Core. Quand elle ne désigne pas
+`http://ollama:…`, `up` ne démarre pas Ollama et `model` refuse de télécharger :
+les modèles se gèrent sur ce serveur. Sans ces variables, rien ne change.
+
 ## Exploiter et mettre à jour
 
 ```sh

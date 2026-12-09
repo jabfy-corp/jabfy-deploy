@@ -1,9 +1,12 @@
+from contextlib import nullcontext
 import json
 import os
+import runpy
 from pathlib import Path
 import subprocess
 import sys
 import time
+from unittest.mock import Mock
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
@@ -28,6 +31,23 @@ def test_resolved_v1_compose():
     ]
     assert all(port["host_ip"] == "127.0.0.1"
                for service in services.values() for port in service.get("ports", []))
+
+
+def test_external_model_server_replaces_ollama(monkeypatch):
+    module = runpy.run_path(str(ROOT / "scripts/deploy.py"))
+    resolved = {"services": {"core": {"environment": {"JABFY_LLM_BASE_URL": "http://192.0.2.1:8080/v1"}}}}
+    monkeypatch.setattr(module["subprocess"], "check_output", lambda *args, **kwargs: "")
+    run = Mock(return_value=Mock(stdout=json.dumps(resolved)))
+    monkeypatch.setattr(module["subprocess"], "run", run)
+    monkeypatch.setattr(module["tempfile"], "TemporaryDirectory", lambda **kw: nullcontext("/tmp/x"))
+    monkeypatch.setitem(module["main"].__globals__, "prepare_sources", lambda destination, modules: None)
+    monkeypatch.setattr(sys, "argv", ["deploy.py", "up"])
+    module["main"]()
+    up = next(c.args[0] for c in run.call_args_list if "--wait" in c.args[0])
+    assert up[-2:] == ["--scale", "ollama=0"]
+    monkeypatch.setattr(sys, "argv", ["deploy.py", "model"])
+    with pytest.raises(SystemExit):
+        module["main"]()
 
 
 @pytest.mark.skipif(os.getenv("JABFY_E2E") != "1", reason="set JABFY_E2E=1 to build and run containers")
