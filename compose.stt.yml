@@ -1,0 +1,17 @@
+services:
+  stt:
+    build:
+      context: ${JABFY_BUILD_ROOT:-..}/jabfy-stt
+      dockerfile: ${JABFY_STT_DOCKERFILE}
+    environment:
+      JABFY_STT_CORE_ENABLED: "false"
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - "${JABFY_AUDIO_GID:-29}"
+    ports:
+      - "127.0.0.1:${STT_PORT:-5000}:5000"
+    volumes:
+      - stt-models:/models
+volumes:
+  stt-models:

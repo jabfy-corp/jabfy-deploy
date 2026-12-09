@@ -12,7 +12,7 @@ on:
         options:
           - core
           - bus
-          - voice
+          - stt
           - website-frontend
           - website-backend
       digest:
@@ -50,9 +50,9 @@ jobs:
               key=JABFY_BUS_IMAGE
               repository=ghcr.io/jabfy-corp/jabfy-bus
               ;;
-            voice)
-              key=JABFY_VOICE_IMAGE
-              repository=ghcr.io/jabfy-corp/jabfy-voice
+            stt)
+              key=JABFY_STT_IMAGE
+              repository=ghcr.io/jabfy-corp/jabfy-stt
               ;;
             website-frontend)
               key=JABFY_WEBSITE_FRONTEND_IMAGE

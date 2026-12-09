@@ -2,7 +2,7 @@
 
 ## Démarrer
 
-Utiliser Git, Python 3.9+ et Docker avec Compose v2 et la prise en charge de
+Utiliser Git, Python 3.9+ et Docker avec Compose 2.24.4+ et la prise en charge de
 `up --wait`. Depuis la racine de Deploy :
 
 ```sh
@@ -12,20 +12,22 @@ python3 scripts/deploy.py model
 ```
 
 `config` imprime le document Compose résolu en JSON. `up` lit
-[sources.lock.json](../sources.lock.json), récupère chaque commit dans un clone
+[sources.lock.json](../sources.lock.json), récupère les commits des composants sélectionnés dans un clone
 temporaire et construit les images. Lorsqu'un dépôt frère contient le commit,
 Git lit ses objets locaux. Sinon, Git utilise SSH vers `jabfy-corp` et demande
 un accès en lecture aux dépôts concernés. Les modifications non commitées et les
 données de travail des dépôts frères sont exclues de la construction.
 
-Le lanceur attend que les quatre services soient sains et affiche l'adresse de
+Le lanceur attend les services et leurs éventuels contrôles de santé et affiche l'adresse de
 l'interface. Par défaut, ouvrir http://127.0.0.1:8080. MQTT écoute sur le port
 local 1883. Si une autre instance utilise ces ports, exporter par exemple
 `SIM_PORT=8082` et `MQTT_PORT=1884` avant le lancement.
 
 La commande `model` télécharge `qwen2.5:1.5b` dans Ollama. Elle accepte
 `--model NOM`. Les contrôles manuels sont utilisables dès la fin de `up`.
-Les synthèses et entrées vocales sont hors du périmètre de ce déploiement.
+Pour llama.cpp, sélectionner le fichier GGUF avant le lancement. La commande
+`model` interroge alors le serveur local. Les options vocales, le site et le
+lanceur Desktop sont décrits dans le [tableau des modules](../README.md).
 
 ## Exploiter et mettre à jour
 

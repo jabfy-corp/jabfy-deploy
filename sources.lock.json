@@ -2,5 +2,7 @@
   "jabfy-core": "f6d7a0ab3de820cac69659e1feeebf5146f870b2",
   "jabfy-bus": "c99d086c1189d60c75dbd9f68e1ef10e1b41f731",
   "jabfy-guard": "533c144b0049de74dfb1c185de77531ada3b6bd5",
-  "jabfy-simulation": "f2e5d51b9a680110da8ece15603ac437507d8476"
+  "jabfy-simulation": "f2e5d51b9a680110da8ece15603ac437507d8476",
+  "jabfy-stt": "6409f77a8c6efeaf1f96a041912eda486fe70422",
+  "jabfy-website": "fd117cb7ba8f10e971fcfc5994e46312f994d678"
 }

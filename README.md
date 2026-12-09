@@ -9,9 +9,10 @@ source destinée à la section Composants de `jabfy-docs`, après fusion sur `ma
 
 ## Deploy V1 — lancer la maison virtuelle
 
-Depuis ce dépôt, avec Docker Compose v2, Git et Python 3.9 ou ultérieur :
+Depuis ce dépôt, avec Docker Compose 2.24.4 ou ultérieur, Git et Python 3.9 ou ultérieur :
 
 ```bash
+cp .env.exemple .env  # première installation
 python3 scripts/deploy.py up
 python3 scripts/deploy.py model
 python3 scripts/deploy.py status
@@ -21,8 +22,29 @@ Ouvrir [la maison virtuelle](http://127.0.0.1:8080). La commande `model` install
 le modèle local pour l'onglet IA. Pour arrêter les services et conserver maison,
 audit et modèle, utiliser `python3 scripts/deploy.py down`.
 
-V1 désigne ici l'orchestrateur. Il assemble les versions disponibles de Core,
-Simulation, Bus et Guard. Le périmètre applicatif reste la maison virtuelle V0.0.1.
+Dans `.env`, choisir **un moteur** avec `JABFY_AI_BACKEND` :
+
+| Valeur | Préparation du modèle |
+|---|---|
+| `ollama` (par défaut) | `deploy.py model` télécharge `JABFY_OLLAMA_MODEL` dans le volume Ollama. |
+| `llama.cpp` | Définir `JABFY_GGUF_PATH` vers un fichier GGUF compatible déjà téléchargé. `up` démarre llama.cpp et charge ce fichier en lecture seule. `model` affiche son alias `jabfy`. |
+
+Après un changement de moteur ou de modules, relancer `python3 scripts/deploy.py up`.
+La maison et les modèles Ollama sont conservés.
+
+| Module | Lancement avec Deploy V1 |
+|---|---|
+| Core, Simulation, Bus, Guard | Démarrés par défaut. Bus et Guard sont embarqués dans le simulateur. Core écoute sur la boucle locale au port 8000. |
+| Desktop | Dans un autre terminal après `up`, lancer `python3 scripts/deploy.py desktop`. Requiert le dépôt frère `jabfy-desktop`, Node/npm, Rust et les prérequis Tauri du système. La fenêtre utilise le Core sur le port 8000. |
+| STT | Ajouter `stt` à `JABFY_MODULES` sur Linux avec un micro ALSA. Définir `JABFY_AUDIO_GID` avec `stat -c %g /dev/snd/controlC0`. La première transcription nécessite le téléchargement du modèle Whisper. Suivi sur [localhost:5000/state](http://127.0.0.1:5000/state). L’envoi au Core est désactivé tant que le contrat de la branche STT est en revue. |
+| Website | Ajouter `website` à `JABFY_MODULES`. Site sur [localhost:8082](http://localhost:8082), API sur [localhost:3001/api/health](http://localhost:3001/api/health). |
+| TTS | Service Kokoro natif. Avec le dépôt frère contenant le serveur, installer espeak-ng et les modèles selon son README, puis définir `JABFY_TTS_ASSETS` et `JABFY_TTS_URL` dans `.env` (exemple macOS fourni). Lancer `python3 scripts/deploy.py tts` dans un second terminal. Le Core utilise cette URL pour les lectures audio. |
+| Web, Mobile | Dépôts réservés aux futures interfaces. Aucun processus à démarrer. |
+| Docs, Prototype | Documentation et ancien prototype, hors du lancement V1. |
+
+Pour combiner les options, utiliser `JABFY_MODULES=stt,website`. Une valeur vide
+démarre uniquement la maison et son moteur IA. `python3 scripts/deploy.py modules`
+affiche l’inventaire et les options sélectionnées.
 Voir le [guide V1 et les tests reproductibles](docs/deploy-v1.md).
 
 ## V0.0.1 — lancement historique depuis les copies de travail
@@ -77,11 +99,14 @@ Le chemin par images immuables reste prévu pour la distribution, sans build loc
 docker compose --env-file deployment.env up -d
 ```
 
-The voice service is optional and disabled by default. Start it only when its
-runtime dependencies are suitable for the target host:
+The optional STT listener requires a published daemon image and a Linux host
+with an ALSA microphone. Select the corresponding control device below. Compose
+mounts the microphone and preserves the downloaded Whisper model in `stt-models`.
+The `voice` profile remains an alias. Capture can be monitored at
+`http://127.0.0.1:5000/state`. End-to-end forwarding to Core is tracked in deploy#7.
 
 ```bash
-docker compose --env-file deployment.env --profile voice up -d
+JABFY_AUDIO_GID="$(stat -c %g /dev/snd/controlC0)" docker compose --env-file deployment.env --profile stt up -d
 ```
 
 ## Image updates
