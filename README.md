@@ -7,6 +7,9 @@ les connexions, les volumes et les contrôles de santé.
 Documentation du composant : [docs/README.md](docs/README.md). Ces pages sont la
 source destinée à la section Composants de `jabfy-docs`, après fusion sur `main`.
 
+Pour déployer le regroupement `regroupement-1412` (branche `deploy-regroupement-1412`),
+suivre [la page dédiée](docs/regroupement-1412.md).
+
 ## Deploy V1 — lancer la maison virtuelle
 
 Depuis ce dépôt, avec Docker Compose 2.24.4 ou ultérieur, Git et Python 3.9 ou ultérieur :

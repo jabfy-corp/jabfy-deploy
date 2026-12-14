@@ -50,6 +50,7 @@ appareils virtuels. Les commandes manuelles suivent aussi ce contrôle.
 - [Publication des images et de la documentation](publication.md)
 - [Tests et validation](tests.md)
 - [Livraison V0.0.1 : guide et historique](v0.0.1.md)
+- [Déployer le regroupement `regroupement-1412`](regroupement-1412.md)
 
 ## Limites
 
