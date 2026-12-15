@@ -10,12 +10,18 @@ récupère lui-même les bons commits.
 
 | Composant | Branche ou tag | Commit |
 |---|---|---|
-| jabfy-core | `regroupement-1412` | `06a1e5f4f643b49b92e4b256ba4ff9dde853b7c9` |
+| jabfy-core | `regroupement-1412` | `1c7902bc26980ce49f4836ff6854d331783e1826` |
 | jabfy-guard | `regroupement-1412` | `c3b29ee17c55fd89ae79ef8cd06c8d62d877dc38` |
-| jabfy-simulation | `regroupement-1412` | `988d129ec724ac13118a436601e894c7235c9c93` |
+| jabfy-simulation | `regroupement-1412` | `8b59a834b5ecd38c4988a55740d91c6c221767df` |
 | jabfy-bus | tag `v0.1.0` | `170c7f3721ad4beb1f38fbe8f4fbd52226a29c99` |
 | jabfy-desktop | `regroupement-1412` | `a02db892a6e80f9772c52261548fc58dc19e2a43` (optionnel, voir plus bas) |
 | jabfy-docs | `regroupement-1412` | `ad803387a574bbd666e499f61927afe428c8efb4` (documentation, non déployée) |
+
+Les commits de `jabfy-core` et de `jabfy-simulation` sont ceux des têtes locales
+du 15 décembre (core : avance rapide jusqu'à la correction du message coupé, doc
+de l'agent ; simulation : fusion de `sim-interface-retouches`, doc). Ils ne sont
+valides qu'une fois les branches `regroupement-1412` de ces deux dépôts poussées :
+avant, `deploy.py` ne retrouve pas ces commits sur GitHub.
 
 Core installe Bus (tag `v0.1.0`) et Guard (commit `1c923db`, ancêtre de la tête de
 Guard ci-dessus) depuis GitHub pendant le build de son image. La simulation

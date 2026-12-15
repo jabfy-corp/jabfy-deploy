@@ -1,8 +1,8 @@
 {
-  "jabfy-core": "06a1e5f4f643b49b92e4b256ba4ff9dde853b7c9",
+  "jabfy-core": "1c7902bc26980ce49f4836ff6854d331783e1826",
   "jabfy-bus": "170c7f3721ad4beb1f38fbe8f4fbd52226a29c99",
   "jabfy-guard": "c3b29ee17c55fd89ae79ef8cd06c8d62d877dc38",
-  "jabfy-simulation": "988d129ec724ac13118a436601e894c7235c9c93",
+  "jabfy-simulation": "8b59a834b5ecd38c4988a55740d91c6c221767df",
   "jabfy-stt": "186b65118922eef88625a3406fd89bb212c14845",
   "jabfy-website": "fd117cb7ba8f10e971fcfc5994e46312f994d678"
 }
