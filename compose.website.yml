@@ -1,0 +1,11 @@
+services:
+  website-backend:
+    build: ${JABFY_BUILD_ROOT:-..}/jabfy-website/backend
+    environment:
+      FRONTEND_URL: http://localhost:${WEBSITE_PORT:-8082}
+    ports:
+      - "127.0.0.1:${WEBSITE_API_PORT:-3001}:3001"
+  website-frontend:
+    build: ${JABFY_BUILD_ROOT:-..}/jabfy-website/frontend
+    ports:
+      - "127.0.0.1:${WEBSITE_PORT:-8082}:8080"

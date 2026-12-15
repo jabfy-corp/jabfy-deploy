@@ -38,14 +38,22 @@ services:
       - "8080:8080"
     restart: unless-stopped
 
-  voice:
-    profiles: ["voice"]
-    image: ${JABFY_VOICE_IMAGE:?Set JABFY_VOICE_IMAGE in deployment.env}
+  stt:
+    profiles: ["stt", "voice"]
+    image: ${JABFY_STT_IMAGE:?Set JABFY_STT_IMAGE in deployment.env}
     environment:
-      JABFY_VOICE_ENABLE_AUDIO: "false"
-      OLLAMA_HOST: ${OLLAMA_HOST:?Set OLLAMA_HOST in deployment.env}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      HF_HOME: /models
+      JABFY_STT_HTTP_ENABLED: "true"
+      JABFY_STT_HTTP_HOST: 0.0.0.0
+    volumes:
+      - stt-models:/models
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - "${JABFY_AUDIO_GID:-29}"
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     restart: unless-stopped
+
+volumes:
+  stt-models:

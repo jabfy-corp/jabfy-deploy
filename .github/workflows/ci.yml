@@ -34,7 +34,7 @@ jobs:
           required_images=(
             JABFY_CORE_IMAGE
             JABFY_BUS_IMAGE
-            JABFY_VOICE_IMAGE
+            JABFY_STT_IMAGE
             JABFY_WEBSITE_FRONTEND_IMAGE
             JABFY_WEBSITE_BACKEND_IMAGE
           )

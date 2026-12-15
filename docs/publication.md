@@ -2,9 +2,9 @@
 
 ## Images : chemin historique à finaliser
 
-`docker-compose.yml` utilise les images de Core, Bus, Voice et du site vitrine.
+`docker-compose.yml` utilise les images de Core, Bus, STT et du site vitrine.
 Il ne représente pas la maison virtuelle de `compose.local.yml`. Ollama y est
-externe ; Voice est facultatif via le profil `voice`.
+externe ; STT est facultatif via le profil `stt` (alias historique `voice`).
 
 `deployment.env` contient encore cinq digests `REPLACE_WITH_…`. Ce fichier n'est
 pas utilisable tel quel pour un déploiement. Même avec des digests réels, cette
